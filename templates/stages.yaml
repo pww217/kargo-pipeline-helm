@@ -1,0 +1,86 @@
+{{- range $serviceName, $service := .Values.services }}
+  {{- range $stageName, $stage := $service.stages }}
+apiVersion: kargo.akuity.io/v1alpha1
+kind: Stage
+metadata:
+  name: {{ $serviceName }}-{{ $stageName }}
+  namespace: {{ include "kargo-pipeline.name" $ }}
+  labels:
+{{ include "kargo-pipeline.labels" $ | indent 4 }}
+spec:
+  requestedFreight:
+  - origin:
+      kind: Warehouse
+      name: {{ $serviceName }}-warehouse
+    sources:
+      {{- if eq (index $stage.sources 0) "direct" }}
+      direct: true
+      {{- else }}
+      stages:
+        {{- range $source := $stage.sources }}
+        - {{ $serviceName }}-{{ $source }}
+        {{- end }}
+      {{- end }}
+
+  promotionTemplate:
+    spec:
+      steps:
+      - uses: git-clone
+        as: clone
+        config:
+          repoURL: {{ required "service.gitRepoURL field is required" $service.gitRepoURL }}
+          checkout:
+          - branch: main
+            path: ./src
+          # Each stage gets its own orphan branch to track only the values files
+          - branch: {{ printf "stage/%s-%s" $serviceName $stageName }}
+            path: ./out
+            create: true
+      {{- range $sourceImage := $service.sourceImages }}
+      - uses: copy
+        config:
+          inPath: ./src/{{ $sourceImage.valuesFilePath }}
+          outPath: ./out/{{ $sourceImage.valuesFilePath }}
+      {{- end }}
+      {{- range $sourceImage := $service.sourceImages }}
+      - uses: helm-update-image
+        config:
+          path: ./out/{{ required "Helm values file path is required" (printf "%s/%s" (trimSuffix "/" $sourceImage.valuesFilePath) $sourceImage.imageValueFile) }}
+          images:
+          {{- range $key := $sourceImage.versionKeys }}
+          - image: {{ $sourceImage.imageURL }}
+            key: {{ $key }}
+            value: {{ default "Tag" $service.value }}
+          {{- end }}
+      {{- end }}
+
+      - uses: git-commit
+        as: commit
+        config:
+          path: ./out
+          messageFromSteps:
+          - update-image
+      - uses: git-push
+        config:
+          path: ./out
+          targetBranch: {{ printf "stage/%s-%s" $serviceName $stageName }}
+      - uses: argocd-update
+        config:
+          apps:
+          - name: {{ required "ArgoCD App Name is required" $stage.argoCDAppName }}
+            sources:
+            - repoURL: {{ required "Git repository URL is required" $service.gitRepoURL }}
+              desiredCommitFromStep: commit
+
+  {{- if $stage.analysisTemplates }}
+  verification:
+    analysisTemplates:
+    {{- range $template := $stage.analysisTemplates }}
+      - name: {{ $template }}
+    {{- end }}
+  {{- else }}
+  verification: {}
+  {{- end }}
+---
+  {{- end }}
+{{- end }}

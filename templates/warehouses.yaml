@@ -1,0 +1,21 @@
+{{- range $serviceName, $service := .Values.services }}
+apiVersion: kargo.akuity.io/v1alpha1
+kind: Warehouse
+metadata:
+  # Warehouse name in the format {projectName}-{serviceName}-warehouse
+  name: {{ $serviceName }}-warehouse
+  namespace: {{ include "kargo-pipeline.name" $ }}
+  labels:
+{{ include "kargo-pipeline.labels" $ | indent 4 }}
+spec:
+  subscriptions:
+    {{- range $image := $service.sourceImages }}
+    - image:
+        repoURL: {{ required "Image URL is required" $image.imageURL }}
+        imageSelectionStrategy: {{ $image.imageSelectionStrategy | default "NewestBuild" }}
+        {{- if $image.tagFilter }}
+        allowTags: {{ $image.tagFilter }}
+        {{- end }}
+    {{- end }}
+---
+{{- end }}

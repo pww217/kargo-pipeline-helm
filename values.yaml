@@ -1,0 +1,41 @@
+# See docs/CURRENT_STATE.md for full schema documentation
+
+owner:
+nameOverride:
+
+# Each service creates a Warehouse (for artifact sources) and Stages (for environments).
+# This is the legacy service-centric model. See docs/FUTURE_CONSIDERATIONS.md for the proposed modular structure.
+services:
+  {}
+  # nginx:
+  #   gitRepoURL: https://github.com/my-org/nginx-app.git
+  #   sourceImages:
+  #     - imageURL: docker.io/library/nginx
+  #       imageSelectionStrategy: NewestBuild
+  #       tagFilter: ^v[0-9]+\.[0-9]+\.[0-9]+$
+  #       valuesFilePath: infra/values
+  #       imageValueFile: version.yaml
+  #       versionKeys:
+  #         - image.tag
+  #
+  #   stages:
+  #     dev:
+  #       autoPromotionEnabled: true
+  #       sources:
+  #         - direct  # "direct" means pull from the Warehouse; any other value is an upstream stage name
+  #       argoCDAppName: nginx-dev
+  #       analysisTemplates: []  # Must reference AnalysisTemplates that exist in the cluster
+  #     staging:
+  #       autoPromotionEnabled: true
+  #       sources:
+  #         - dev
+  #       argoCDAppName: nginx-staging
+  #       analysisTemplates:
+  #         - integration-test
+  #     prod:
+  #       autoPromotionEnabled: false
+  #       sources:
+  #         - staging
+  #       argoCDAppName: nginx-prod
+  #       analysisTemplates:
+  #         - prometheus-canary

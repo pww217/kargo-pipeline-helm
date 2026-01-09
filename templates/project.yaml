@@ -1,0 +1,14 @@
+apiVersion: kargo.akuity.io/v1alpha1
+kind: Project
+metadata:
+  name: {{ include "kargo-pipeline.name" . }} # Namespace will match this name
+  labels:
+{{ include "kargo-pipeline.labels" . | indent 4 }}
+spec:
+  promotionPolicies:
+{{- range $serviceName, $service := .Values.services }}
+  {{- range $stageName, $stage := $service.stages }}
+  - stage: {{ $serviceName }}-{{ $stageName }}
+    autoPromotionEnabled: {{ $stage.autoPromotionEnabled | default false }}
+  {{- end }}
+{{- end }}

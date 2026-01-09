@@ -1,0 +1,24 @@
+apiVersion: v2
+name: kargo-pipeline
+description: |
+  A Helm chart for bootstrapping complete Kargo promotion pipelines.
+  Define Warehouses, Stages, and PromotionTasks in a single values file to deploy
+  GitOps promotion pipelines for your applications.
+type: application
+version: 0.4.0
+
+home: https://github.com/pww217/kargo-pipeline-helm
+sources:
+  - https://github.com/pww217/kargo-pipeline-helm
+
+maintainers:
+  - name: pww217
+    url: https://github.com/pww217
+
+keywords:
+  - kargo
+  - gitops
+  - promotion
+  - argocd
+  - helm
+  - pipeline
