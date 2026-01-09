@@ -28,6 +28,17 @@ flowchart TB
         EXEC --> CI[CI Integration]
         EXEC --> NOTIFY[Notifications]
     end
+
+    style PT fill:#7c3aed,stroke:#a78bfa,color:#fff
+    style CPT fill:#7c3aed,stroke:#a78bfa,color:#fff
+    style STAGE fill:#065f46,stroke:#34d399,color:#fff
+    style PROMO fill:#7c3aed,stroke:#a78bfa,color:#fff
+    style EXEC fill:#7c3aed,stroke:#a78bfa,color:#fff
+    style GIT fill:#1e40af,stroke:#60a5fa,color:#fff
+    style HELM fill:#1e40af,stroke:#60a5fa,color:#fff
+    style ARGO fill:#92400e,stroke:#fbbf24,color:#fff
+    style CI fill:#92400e,stroke:#fbbf24,color:#fff
+    style NOTIFY fill:#92400e,stroke:#fbbf24,color:#fff
 ```
 
 ### PromotionTemplate
@@ -349,3 +360,10 @@ stages:
 ```
 
 For details on creating AnalysisTemplates, see the [Kargo Verification documentation](https://docs.kargo.io/user-guide/reference-docs/analysis-templates/).
+
+---
+
+## See Also
+
+- [Current State](CURRENT_STATE.md) — How the chart works today (and its limitations)
+- [Future Considerations](FUTURE_CONSIDERATIONS.md) — Ideas for implementing the modular architecture

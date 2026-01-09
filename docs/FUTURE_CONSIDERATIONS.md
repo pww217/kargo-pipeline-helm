@@ -1,8 +1,8 @@
 # Future Considerations
 
-This document outlines the roadmap for evolving kargo-pipeline from its current service-centric, hardcoded architecture to a fully modular chart that supports the full breadth of Kargo's capabilities.
+This document describes ideas for how kargo-pipeline could evolve from its current service-centric, hardcoded architecture to a fully modular chart. These are suggestions for contributors, not commitments.
 
-## Roadmap Overview
+## Potential Evolution
 
 ```mermaid
 flowchart LR
@@ -31,13 +31,26 @@ flowchart LR
     end
     
     current --> phase1 --> phase2 --> phase3
+
+    style C1 fill:#374151,stroke:#6b7280,color:#fff
+    style C2 fill:#374151,stroke:#6b7280,color:#fff
+    style C3 fill:#374151,stroke:#6b7280,color:#fff
+    style P1 fill:#1e40af,stroke:#60a5fa,color:#fff
+    style P2 fill:#1e40af,stroke:#60a5fa,color:#fff
+    style P3 fill:#7c3aed,stroke:#a78bfa,color:#fff
+    style P4 fill:#065f46,stroke:#34d399,color:#fff
+    style P5 fill:#065f46,stroke:#34d399,color:#fff
+    style P6 fill:#065f46,stroke:#34d399,color:#fff
+    style P7 fill:#92400e,stroke:#fbbf24,color:#fff
+    style P8 fill:#92400e,stroke:#fbbf24,color:#fff
+    style P9 fill:#92400e,stroke:#fbbf24,color:#fff
 ```
 
 ---
 
 ## Phase 1: Modular Core (v1.0)
 
-The immediate priority is restructuring the chart to be fully modular and forward-compatible with Kargo's evolving feature set.
+A logical first step would be restructuring the chart to be fully modular and forward-compatible with Kargo's evolving feature set.
 
 ### New Values Structure
 
@@ -312,24 +325,32 @@ stages:
 
 ---
 
-## Version Planning
+## Suggested Versioning
 
-| Version | Focus | Timeline |
-|---------|-------|----------|
-| **0.4.0** | Documentation only (this update) | Now |
-| **1.0.0** | Modular core rewrite | Phase 1 |
-| **1.1.0** | Git/Chart subscriptions | Phase 2 |
-| **1.2.0** | Webhook receivers | Phase 2 |
-| **2.0.0** | Task library, ecosystem | Phase 3 |
+If someone were to implement these phases, a sensible versioning approach might be:
+
+| Version | Focus |
+|---------|-------|
+| **1.0.0** | Modular core rewrite (Phase 1) |
+| **1.1.0** | Git/Chart subscriptions (Phase 2) |
+| **1.2.0** | Webhook receivers (Phase 2) |
+| **2.0.0** | Task library, ecosystem (Phase 3) |
 
 ---
 
 ## Contributing
 
-If you'd like to contribute to this roadmap:
+If you'd like to contribute to this vision:
 
 1. Open an issue to discuss proposed changes
 2. Reference this document in your PR
 3. Update this document as features are implemented
 
 For Kargo-specific questions, consult the [official Kargo documentation](https://docs.kargo.io/) or join the [Kargo Discord community](https://discord.gg/kargo).
+
+---
+
+## See Also
+
+- [Current State](CURRENT_STATE.md) — How the chart works today (and its limitations)
+- [Promotions](PROMOTIONS.md) — Deep dive into promotion concepts and task design patterns

@@ -5,7 +5,7 @@ Thanks for your interest in contributing to kargo-pipeline!
 ## How to Contribute
 
 1. **Fork the repo** and create your branch from `main`
-2. **Make your changes** — see the [roadmap](docs/FUTURE_CONSIDERATIONS.md) for direction
+2. **Make your changes** — see [Future Considerations](docs/FUTURE_CONSIDERATIONS.md) for ideas
 3. **Open a PR** — describe what you changed and why
 
 ## No Strict Process
@@ -14,7 +14,7 @@ This is a small project looking for maintainers. There's no formal process:
 
 - PRs are welcome for any improvements
 - Open an issue if you want to discuss something first
-- Feel free to propose changes to the roadmap
+- Feel free to propose new ideas or directions
 
 ## Code Style
 

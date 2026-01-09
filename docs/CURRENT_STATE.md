@@ -38,6 +38,20 @@ flowchart TB
         CM --> GP[git-push]
         GP --> AU[argocd-update]
     end
+
+    style SVC fill:#374151,stroke:#6b7280,color:#fff
+    style IMG fill:#374151,stroke:#6b7280,color:#fff
+    style STG fill:#374151,stroke:#6b7280,color:#fff
+    style PRJ fill:#374151,stroke:#6b7280,color:#fff
+    style WH fill:#1e40af,stroke:#60a5fa,color:#fff
+    style ST fill:#065f46,stroke:#34d399,color:#fff
+    style PROMO fill:#7c3aed,stroke:#a78bfa,color:#fff
+    style GC fill:#7c3aed,stroke:#a78bfa,color:#fff
+    style CP fill:#7c3aed,stroke:#a78bfa,color:#fff
+    style HU fill:#7c3aed,stroke:#a78bfa,color:#fff
+    style CM fill:#7c3aed,stroke:#a78bfa,color:#fff
+    style GP fill:#7c3aed,stroke:#a78bfa,color:#fff
+    style AU fill:#92400e,stroke:#fbbf24,color:#fff
 ```
 
 ## Template Files
@@ -171,3 +185,10 @@ This configuration creates:
 - 2 Stages (`nginx-dev`, `nginx-prod`)
 
 Each Stage has the same hardcoded promotion template that updates the Helm values and syncs ArgoCD.
+
+---
+
+## See Also
+
+- [Promotions](PROMOTIONS.md) — Details on promotion steps and the PromotionTask model
+- [Future Considerations](FUTURE_CONSIDERATIONS.md) — Ideas for a modular rewrite
